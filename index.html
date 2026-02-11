@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Tracker</title>
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+  <div id="main-container">
+    <div id="formExpense">
+      <div id="first-section">
+        <h1>Track your expenses</h1>
+        <div id="inputFields">
+          <div id="allowance-container">
+            <h3>Update Your Allowance</h3>
+            <input type="number" name="allowance" id="allowance" min="0" placeholder="Allowance">
+            <br>
+            <button onclick="updateAllowance()">Update</button>
+          </div>
+          <div id="expenseIn-container">
+            <h3>List Your Expenses</h3>
+            <input type="text" name="expense" id="expense" placeholder="Expense Type" !required>
+            <br>
+            <input type="number" name="cost" id="cost" min="0" placeholder="Cost" !required>
+            <br>
+            <input type="date" name="expenseDate" id="expenseDate" placeholder="date" !required>
+            <br>
+            <button type="submit" onclick="calculateExpense()">Add Expense</button>
+          </div>
+        </div>
+      </div>
+      <div id="tableContainer">
+        <div id="mainTableContainer">
+          <div id="table-title">
+            <h2>List of Expenses</h2>
+            <button onclick="clearList()">Clear List</button>
+          </div>
+          <table id="expenseTable">
+          </table>
+        </div>
+        <div id="kpi">
+          <div style="border: 2px solid rgb(64, 161, 252);">
+            <h3>Allowance</h4>
+            <p id="totalAllowance" style="color: rgb(64, 161, 252);">0</p>
+          </div>
+          <div style="border: 2px solid rgb(253, 60, 60);">
+            <h3>Total Expenses</h4>
+            <p id="totalExpenses" style="color: rgb(253, 60, 60);">0</p>
+          </div>
+          <div style="border: 2px solid rgb(51, 180, 1);">
+            <h3>Total Left</h4>
+            <p id="totalLeft" style="color: rgb(51, 180, 1);">0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Charts of Expenses</h2>
+        <div id="chartContainer">
+        <div>
+          <canvas id="pieChart"></canvas>
+        </div>
+        <div>
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>  
+    </div>
+    
+
+  </div>
+</body>
+
+</html>
